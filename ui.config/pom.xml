@@ -22,7 +22,7 @@
     <!-- ====================================================================== -->
     <parent>
         <groupId>io.blackbird</groupId>
-        <artifactId>bb-aem-connector</artifactId>
+        <artifactId>bb-aem-connector-onprem</artifactId>
         <version>3.1.0</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
@@ -30,7 +30,7 @@
     <!-- ====================================================================== -->
     <!-- P R O J E C T  D E S C R I P T I O N                                   -->
     <!-- ====================================================================== -->
-    <artifactId>bb-aem-connector.ui.config</artifactId>
+    <artifactId>bb-aem-connector-onprem.ui.config</artifactId>
     <packaging>content-package</packaging>
     <name>Blackbird AEM Connector - UI config</name>
     <description>UI config package for Blackbird AEM Connector</description>
@@ -49,12 +49,14 @@
                     <properties>
                         <cloudManagerTarget>none</cloudManagerTarget>
                     </properties>
+                    <!-- Keep the package name used before the artifactId was renamed, so an upgrade replaces the installed package -->
+                    <name>bb-aem-connector.ui.config</name>
                     <packageType>container</packageType>
                     <showImportPackageReport>false</showImportPackageReport>
                     <repositoryStructurePackages>
                         <repositoryStructurePackage>
                             <groupId>io.blackbird</groupId>
-                            <artifactId>bb-aem-connector.ui.apps.structure</artifactId>
+                            <artifactId>bb-aem-connector-onprem.ui.apps.structure</artifactId>
                         </repositoryStructurePackage>
                     </repositoryStructurePackages>
                 </configuration>
@@ -69,7 +71,7 @@
     <dependencies>
         <dependency>
             <groupId>io.blackbird</groupId>
-            <artifactId>bb-aem-connector.ui.apps.structure</artifactId>
+            <artifactId>bb-aem-connector-onprem.ui.apps.structure</artifactId>
             <version>${project.version}</version>
             <type>zip</type>
         </dependency>

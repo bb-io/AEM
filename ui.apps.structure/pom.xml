@@ -7,7 +7,7 @@
     <!-- ====================================================================== -->
     <parent>
         <groupId>io.blackbird</groupId>
-        <artifactId>bb-aem-connector</artifactId>
+        <artifactId>bb-aem-connector-onprem</artifactId>
         <version>3.1.0</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
@@ -15,7 +15,7 @@
     <!-- ====================================================================== -->
     <!-- P R O J E C T  D E S C R I P T I O N                                   -->
     <!-- ====================================================================== -->
-    <artifactId>bb-aem-connector.ui.apps.structure</artifactId>
+    <artifactId>bb-aem-connector-onprem.ui.apps.structure</artifactId>
     <packaging>content-package</packaging>
     <name>Blackbird AEM Connector - Repository Structure Package</name>
     <description>
@@ -32,6 +32,8 @@
                     <properties>
                         <cloudManagerTarget>none</cloudManagerTarget>
                     </properties>
+                    <!-- Keep the package name used before the artifactId was renamed -->
+                    <name>bb-aem-connector.ui.apps.structure</name>
                     <filters>
                         <!-- /apps root -->
                         <filter><root>/apps</root></filter>

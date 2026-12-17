@@ -22,7 +22,7 @@
     <!-- ====================================================================== -->
     <parent>
         <groupId>io.blackbird</groupId>
-        <artifactId>bb-aem-connector</artifactId>
+        <artifactId>bb-aem-connector-onprem</artifactId>
         <version>3.1.0</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
@@ -30,7 +30,7 @@
     <!-- ====================================================================== -->
     <!-- P R O J E C T  D E S C R I P T I O N                                   -->
     <!-- ====================================================================== -->
-    <artifactId>bb-aem-connector.ui.content</artifactId>
+    <artifactId>bb-aem-connector-onprem.ui.content</artifactId>
     <packaging>content-package</packaging>
     <name>Blackbird AEM Connector - UI content</name>
     <description>UI content package for Blackbird AEM Connector</description>
@@ -80,7 +80,7 @@
     <dependencies>
         <dependency>
             <groupId>io.blackbird</groupId>
-            <artifactId>bb-aem-connector.core</artifactId>
+            <artifactId>bb-aem-connector-onprem.core</artifactId>
             <version>${project.version}</version>
         </dependency>
 <!--        <dependency>-->
