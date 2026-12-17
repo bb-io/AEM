@@ -13,6 +13,8 @@ jobs:
     permissions:
       contents: write
       packages: write
+    outputs:
+      tag: ${{ steps.create_tag.outputs.tag }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -84,11 +86,14 @@ jobs:
           git commit -m "Release version ${{ env.CURRENT_VERSION }}"
 
       - name: Create tag
+        id: create_tag
         run: |
           if [ "$BRANCH_NAME" = "main" ]; then
             git tag -a v${{ env.CURRENT_VERSION }} -m "Release version ${{ env.CURRENT_VERSION }}"
+            echo "tag=v${{ env.CURRENT_VERSION }}" >> "$GITHUB_OUTPUT"
           elif [ "$BRANCH_NAME" = "main-aem-on-prem" ]; then
             git tag -a v${{ env.CURRENT_VERSION }}-aem-on-prem -m "Release version ${{ env.CURRENT_VERSION }} for aem-on-prem"
+            echo "tag=v${{ env.CURRENT_VERSION }}-aem-on-prem" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Deploy to GitHub Packages
@@ -127,3 +132,15 @@ jobs:
           else
             git push origin v${{ env.CURRENT_VERSION }}-aem-on-prem
           fi
+
+  # Runs after the release job has pushed the tag. A tag pushed with GITHUB_TOKEN does not
+  # start other workflows, so the publish workflow is called directly.
+  publish-central:
+    needs: release
+    permissions:
+      contents: read
+    uses: ./.github/workflows/publish-central.yml
+    with:
+      tag: ${{ needs.release.outputs.tag }}
+      publish: true
+    secrets: inherit
