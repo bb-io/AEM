@@ -1,0 +1,95 @@
+# Uploads the connector to Maven Central from an existing tag.
+#
+# - Called by release.yml after a release, or started by hand for a given tag.
+# - publish = false: upload and validate only. Nothing is released; check the result at
+#   https://central.sonatype.com/publishing/deployments and drop the deployment there.
+# - publish = true: upload, validate and release. A released version cannot be deleted or replaced.
+#
+# The tag must contain the "central" profile of the parent pom.xml.
+
+name: Publish to Maven Central
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to publish, e.g. v3.1.0-central'
+        required: true
+        type: string
+      publish:
+        description: 'Release to Maven Central (off = upload and validate only)'
+        required: true
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      tag:
+        description: 'Tag to publish'
+        required: true
+        type: string
+      publish:
+        description: 'Release to Maven Central (false = upload and validate only)'
+        required: false
+        type: boolean
+        default: false
+    secrets:
+      CENTRAL_TOKEN_USERNAME:
+        required: true
+      CENTRAL_TOKEN_PASSWORD:
+        required: true
+      GPG_PRIVATE_KEY:
+        required: true
+      GPG_PASSPHRASE:
+        required: true
+
+concurrency:
+  group: publish-central-${{ inputs.tag }}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      PUBLISH: ${{ inputs.publish }}
+    steps:
+      - name: Checkout tag
+        uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '11'
+          cache: maven
+          server-id: central
+          server-username: MAVEN_USERNAME
+          server-password: MAVEN_PASSWORD
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+
+      - name: Check that the tag holds a release version
+        run: |
+          VERSION=$(mvn -B help:evaluate -Dexpression=project.version -q -DforceStdout)
+          echo "Version: ${VERSION}"
+          if [[ "${VERSION}" == *-SNAPSHOT ]]; then
+            echo "::error::The tag holds ${VERSION}; Maven Central accepts release versions only." >&2
+            exit 1
+          fi
+
+      - name: Upload to Maven Central
+        run: |
+          if [[ "${PUBLISH}" == "true" ]]; then
+            WAIT_UNTIL=published
+          else
+            WAIT_UNTIL=validated
+          fi
+          mvn -B -Pcentral deploy -pl .,all -am -DskipTests \
+            "-Dcentral.autoPublish=${PUBLISH}" \
+            "-Dcentral.waitUntil=${WAIT_UNTIL}"
+        env:
+          MAVEN_USERNAME: ${{ secrets.CENTRAL_TOKEN_USERNAME }}
+          MAVEN_PASSWORD: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
