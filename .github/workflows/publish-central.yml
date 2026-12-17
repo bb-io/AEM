@@ -5,7 +5,7 @@
 #   https://central.sonatype.com/publishing/deployments and drop the deployment there.
 # - publish = true: upload, validate and release. A released version cannot be deleted or replaced.
 #
-# The tag must contain the "central" profile of the parent pom.xml.
+# The tag must contain the "publish-central" profile of the parent pom.xml.
 
 name: Publish to Maven Central
 
@@ -86,7 +86,7 @@ jobs:
           else
             WAIT_UNTIL=validated
           fi
-          mvn -B -Pcentral deploy -pl .,all -am -DskipTests \
+          mvn -B -Ppublish-central deploy -pl .,all -am -DskipTests \
             "-Dcentral.autoPublish=${PUBLISH}" \
             "-Dcentral.waitUntil=${WAIT_UNTIL}"
         env:

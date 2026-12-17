@@ -90,7 +90,7 @@
         <aem.sdk.api>2025.3.19823.20250304T101418Z-250200</aem.sdk.api>
         <aemanalyser.version>1.6.6</aemanalyser.version>
         <componentGroupName>Blackbird AEM Connector</componentGroupName>
-        <!-- Maven Central ("central" profile): false = upload and validate only, true = publish -->
+        <!-- Maven Central ("publish-central" profile): false = upload and validate only, true = publish -->
         <central.autoPublish>false</central.autoPublish>
         <central.waitUntil>validated</central.waitUntil>
     </properties>
@@ -562,10 +562,10 @@ Bundle-DocURL:
             </build>
         </profile>
         <!-- Maven Central: sources, javadoc, GPG signatures and upload through the Central Portal.
-             Usage: mvn -Pcentral deploy -pl .,all -am
+             Usage: mvn -Ppublish-central deploy -pl .,all -am
              In this profile "deploy" uploads to Maven Central instead of GitHub Packages. -->
         <profile>
-            <id>central</id>
+            <id>publish-central</id>
             <build>
                 <plugins>
                     <plugin>
