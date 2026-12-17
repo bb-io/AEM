@@ -10,6 +10,10 @@ You can paste this YAML directly into tools like [Swagger Editor](https://editor
 
 [Go to Configure Basic Authorization](#configure-basic-authorization) if you don't need these steps.
 
+### Maven Central
+From version 3.1.0, the on-premises connector is also published to **Maven Central** as `io.blackbird:bb-aem-connector-onprem.all` (type `zip`). Maven Central needs no token and no extra repository: skip Steps 1–3 below and use `io.blackbird` as the `groupId` in Steps 4–6.
+
+### GitHub Packages
 Even though this repository is **public**, GitHub **requires authentication** to download packages from **GitHub Packages**, including for **Maven dependencies**. This is a security feature to prevent anonymous abuse of GitHub's infrastructure.
 
 Follow these steps to generate a token and configure Maven to use it:
@@ -74,18 +78,20 @@ Add the following block:
 ```xml
 <dependency>
   <groupId>aem-on-prem.io.blackbird</groupId>
-  <artifactId>bb-aem-connector.all</artifactId>
+  <artifactId>bb-aem-connector-onprem.all</artifactId>
   <type>zip</type>
   <version>{current_version}</version>
 </dependency>
 ```
 #### 4.2 Replace placeholder {current_version} with the latest version.
 
+> NOTE: The artifact was renamed after version 3.1.0. On GitHub Packages, versions up to and including 3.1.0 use the artifactId `bb-aem-connector.all`; later versions use `bb-aem-connector-onprem.all`. On Maven Central all versions use `bb-aem-connector-onprem.all`.
+
 ### Step 5: Add the Dependency in your /all/pom.xml
 ```xml
 <dependency>
   <groupId>aem-on-prem.io.blackbird</groupId>
-    <artifactId>bb-aem-connector.all</artifactId>
+    <artifactId>bb-aem-connector-onprem.all</artifactId>
     <type>zip</type>
 </dependency>
 ```
@@ -93,7 +99,7 @@ Add the following block:
 ```xml
 <embedded>
   <groupId>aem-on-prem.io.blackbird</groupId>
-  <artifactId>bb-aem-connector.all</artifactId>
+  <artifactId>bb-aem-connector-onprem.all</artifactId>
   <type>zip</type>
   <target>/apps/bb-vendor-packages/application/install</target>
 </embedded>
@@ -105,7 +111,7 @@ Add the following block:
 ### Step 8: The build for AEM on-prem can now be done
 
 ## Configure Basic Authorization
-If you don’t embed the connector dependency into your project, please first download and install the latest version of the connector using [the link](https://github.com/bb-io/AEM/packages/2548678) before proceeding with the steps below.
+If you don’t embed the connector dependency into your project, please first download and install the latest version of the connector from [Maven Central](https://repo1.maven.org/maven2/io/blackbird/bb-aem-connector-onprem.all/) (no login needed) or from [GitHub Packages](https://github.com/bb-io/AEM/packages/2548678) before proceeding with the steps below.
 ### Steps to create separate a user with required permissions
 1. Use `Adobe Experience Manager` to navigate to `Tools` -> `Security` -> `Users`. ![image auth step 1](docs/images/auth_step_1.png)
 2. Click `Create`.  ![image auth step 2](docs/images/auth_step_2.png)

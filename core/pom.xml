@@ -19,11 +19,11 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>io.blackbird</groupId>
-        <artifactId>bb-aem-connector</artifactId>
+        <artifactId>bb-aem-connector-onprem</artifactId>
         <version>3.2.0-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
-    <artifactId>bb-aem-connector.core</artifactId>
+    <artifactId>bb-aem-connector-onprem.core</artifactId>
     <name>Blackbird AEM Connector - Core</name>
     <description>Core bundle for Blackbird AEM Connector</description>
     <build>
@@ -43,6 +43,9 @@
                         </goals>
                         <configuration>
                             <bnd><![CDATA[
+# Keep the bundle name used before the artifactId was renamed to bb-aem-connector-onprem.core,
+# so an upgrade replaces the installed bundle and does not install a second one.
+Bundle-SymbolicName: bb-aem-connector.core
 Import-Package: javax.annotation;version=0.0.0,org.apache.commons.lang3;version="[3.13,4)",*
                                 ]]></bnd>
                         </configuration>
