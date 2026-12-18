@@ -88,7 +88,8 @@ jobs:
           fi
           mvn -B -Ppublish-central deploy -pl .,all -am -DskipTests \
             "-Dcentral.autoPublish=${PUBLISH}" \
-            "-Dcentral.waitUntil=${WAIT_UNTIL}"
+            "-Dcentral.waitUntil=${WAIT_UNTIL}" \
+            -DwaitMaxTime=7200
         env:
           MAVEN_USERNAME: ${{ secrets.CENTRAL_TOKEN_USERNAME }}
           MAVEN_PASSWORD: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}

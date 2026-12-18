@@ -82,7 +82,7 @@ jobs:
 
       - name: Commit release version
         run: |
-          git add **/pom.xml
+          git add pom.xml **/pom.xml
           git commit -m "Release version ${{ env.CURRENT_VERSION }}"
 
       - name: Create tag
