@@ -6,11 +6,17 @@ The YAML specification [included in the documentation](https://github.com/bb-io/
 You can paste this YAML directly into tools like [Swagger Editor](https://editor-next.swagger.io/) or integrate it into an internal API portal for interactive exploration
 
 ## Prerequisites
+For the on-premise version, follow the steps from [the instruction](https://github.com/bb-io/AEM/blob/main-aem-on-prem/README.md) to embed BB AEM Connector to a project or download the latest version from [Maven Central](https://repo1.maven.org/maven2/io/blackbird/bb-aem-connector-onprem.all/) (no login needed) or from [GitHub Packages](https://github.com/bb-io/AEM/packages/2548678) and install it through Package Manager manually.
+
+For AEMaaCS version, the connector is available from Maven Central and from GitHub Packages.
+
+### Maven Central
+From version 3.1.0, the AEMaaCS connector is also published to **Maven Central** as `io.blackbird:bb-aem-connector.all` (type `zip`). Maven Central needs no token and no extra repository: skip Steps 1–3 below and continue with [Step 4](#step-4-add-the-dependency-in-your-root-pomxml). The available versions are listed [on Maven Central](https://repo1.maven.org/maven2/io/blackbird/bb-aem-connector.all/).
+
+### GitHub Packages
 Even though this repository is **public**, GitHub **requires authentication** to download packages from **GitHub Packages**, including for **Maven dependencies**. This is a security feature to prevent anonymous abuse of GitHub's infrastructure.
 
-For the on-premise version, follow the steps from [the instruction](https://github.com/bb-io/AEM/blob/main-aem-on-prem/README.md) to embed BB AEM Connector to a project or download [the latest version](https://github.com/bb-io/AEM/packages/2548678) and install it through Package Manager manually.
-
-For AEMaaCS version, follow the next steps to generate a token and configure Maven to use it:
+Follow the next steps to generate a token and configure Maven to use it:
 
 ### Step 1: Create a GitHub Personal Access Token (PAT)
 
